@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Organizer</title>
+<link rel="stylesheet" href="style.css">
+<style>main{max-width:960px}.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.report h1{font-size:1.4rem}.report h2{margin-top:1.2em}</style>
+</head>
+<body>
+<main>
+  <div class="noprint">
+    <h1>Organizer</h1>
+    <section id="login" class="card hidden">
+      <h2>Sign in</h2>
+      <p class="hint">We'll email you a sign-in link. Only emails in the admins table can see data.</p>
+      <input id="adminEmail" type="email" placeholder="you@example.com">
+      <button id="sendLink">Email me a sign-in link</button>
+      <div id="loginMsg"></div>
+    </section>
+
+    <section id="panel" class="hidden">
+      <div class="card">
+        <p id="who" class="hint"></p>
+        <p class="big" id="total">–</p>
+        <p id="stats"></p>
+        <div class="btns">
+          <button id="toggleOpen"></button>
+          <button id="togglePublic"></button>
+          <button class="secondary" id="refresh">Refresh</button>
+          <button class="secondary" id="signOut">Sign out</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Exports</h2>
+        <div class="btns">
+          <button class="secondary" id="csvAll">All responses (CSV)</button>
+          <button class="secondary" id="csvFuture">Future-poll list (CSV)</button>
+          <button class="secondary" id="csvSuggest">Suggested contacts (CSV)</button>
+          <button id="printReport">Print Commissioner report</button>
+        </div>
+        <p class="hint">Exports contain personal information. Store them privately and delete when no longer needed.</p>
+      </div>
+      <div class="card">
+        <h2>Top referrers</h2>
+        <table id="referrers"></table>
+      </div>
+    </section>
+  </div>
+
+  <article id="report" class="report hidden"></article>
+</main>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

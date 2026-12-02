@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan to share your view</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  main{text-align:center;max-width:780px}
+  h1{font-size:2.4rem;margin-top:30px}
+  #qr{display:inline-block;padding:16px;background:#fff;margin:20px 0}
+  #url{font:600 1.2rem ui-monospace,monospace;word-break:break-all}
+  .sub{font-size:1.25rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">Scan with your phone camera. Takes 2 minutes. Results go to the Public Service Commission.</p>
+  <div id="qr"></div>
+  <p id="url"></p>
+  <p class="hint" id="by"></p>
+  <button class="noprint" onclick="print()">Print this sign</button>
+</main>
+<script src="config.js"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script>
+  const src = new URLSearchParams(location.search).get("src") || "qr";
+  const url = location.origin + location.pathname.replace(/[^/]*$/, "") + "?src=" + encodeURIComponent(src);
+  document.getElementById("title").textContent = POLL_CONFIG.title;
+  document.getElementById("url").textContent = url;
+  document.getElementById("by").textContent = "Conducted by " + POLL_CONFIG.organizer;
+  new QRCode(document.getElementById("qr"), { text: url, width: 420, height: 420, correctLevel: QRCode.CorrectLevel.M });
+</script>
+</body>
+</html>

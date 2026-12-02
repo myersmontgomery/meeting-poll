@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share your view</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="lede" id="intro"></p>
+
+  <form id="poll" novalidate>
+    <section class="card">
+      <h2>1. About you</h2>
+      <label class="f" for="full_name">Full name <span class="req">*</span></label>
+      <input id="full_name" name="full_name" type="text" autocomplete="name" required maxlength="120">
+      <label class="f" for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200">
+      <label class="f" for="phone">Mobile phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20">
+      <p class="hint">Email or phone is required, so each person is counted once.</p>
+      <div class="row">
+        <div>
+          <label class="f" for="zip">ZIP code</label>
+          <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" autocomplete="postal-code">
+        </div>
+        <div>
+          <label class="f" for="parish">Parish</label>
+          <select id="parish" name="parish"><option value="">Choose…</option></select>
+        </div>
+      </div>
+      <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </section>
+
+    <section class="card">
+      <h2>2. Your view</h2>
+      <div id="questions"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Staying involved</h2>
+      <label class="opt"><input type="checkbox" id="share_name">
+        <span>You may include my <b>name and parish</b> in the report given to the Commissioners. (Otherwise I'm counted anonymously.)</span></label>
+      <label class="opt"><input type="checkbox" id="future_email">
+        <span>Email me about future polls on this issue.</span></label>
+      <label class="opt"><input type="checkbox" id="sms_consent">
+        <span id="sms_text"></span></label>
+    </section>
+
+    <div id="formmsg"></div>
+    <button type="submit" id="submit">Submit my view</button>
+  </form>
+
+  <section id="thanks" class="hidden">
+    <div class="card">
+      <h2>Thank you — your view is counted.</h2>
+      <p>Know someone who should weigh in? Send them your personal link. We'll count how many people your link brings in.</p>
+      <p><input type="text" id="mylink" readonly></p>
+      <button type="button" id="b_share">Share…</button>
+      <a class="btn secondary" id="b_sms">Text a friend</a>
+      <a class="btn secondary" id="b_mail">Email a friend</a>
+      <button type="button" class="secondary" id="b_copy">Copy link</button>
+    </div>
+
+    <div class="card">
+      <h2>Suggest someone to hear from</h2>
+      <p class="hint">The organizer may contact them once about this poll. Only suggest people you think would welcome it.</p>
+      <form id="suggest" novalidate>
+        <label class="f" for="s_name">Their name</label>
+        <input id="s_name" type="text" maxlength="120">
+        <label class="f" for="s_email">Their email</label>
+        <input id="s_email" type="email" maxlength="200">
+        <label class="f" for="s_phone">or their phone</label>
+        <input id="s_phone" type="tel" maxlength="20">
+        <label class="f" for="s_note">Why they'd care (optional)</label>
+        <input id="s_note" type="text" maxlength="300">
+        <div id="suggestmsg"></div>
+        <button type="submit">Send suggestion</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <a class="btn secondary" href="results.html">See results</a>
+      <a class="btn secondary hidden" id="b_discuss" target="_blank" rel="noopener">Join the public discussion</a>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
