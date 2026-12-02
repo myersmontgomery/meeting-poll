@@ -33,8 +33,10 @@ function siteBase() {
 }
 
 function footer() {
+  const contact = (CFG.organizerContact || "").trim();
+  const hasContact = contact && !/^REPLACE/i.test(contact);
   const f = el("p", { class: "by" },
-    `Conducted by ${CFG.organizer}. Contact: ${CFG.organizerContact}. `,
+    `Conducted by ${CFG.organizer}. ${hasContact ? `Contact: ${contact}. ` : ""}`,
     "Your name, email and phone are never published. Results are shared only as totals.");
   document.querySelector("main").append(f);
 }
