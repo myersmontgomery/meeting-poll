@@ -15,19 +15,19 @@ window.POLL_CONFIG = {
     "in Richland Parish. Takes about 2 minutes.",
 
   // Who is running this poll. Shown on every page — required for credibility.
-  organizer: "REPLACE: Organizer name",
+  organizer: "The People's Promise Youth Division",
   organizerContact: "REPLACE: contact@example.com",
 
   // Where the summary is delivered. Verify names and emails at lpsc.louisiana.gov
   // before sending — two seats change hands in January 2027.
   recipients: [
-    { name: "Eric Skrmetta",      role: "Commissioner, District 1 (term ending)", email: "" },
-    { name: "Jean-Paul Coussan",  role: "Commissioner, District 2",               email: "" },
-    { name: "Davante Lewis",      role: "Commissioner, District 3",               email: "" },
-    { name: "Mike Francis",       role: "Commissioner, District 4",               email: "" },
-    { name: "Foster Campbell",    role: "Commissioner, District 5 (term ending)", email: "" },
+    { name: "Eric Skrmetta",      role: "Commissioner, District 1 (term ending)", email: "dylan.mauberret@la.gov" },
+    { name: "Jean-Paul Coussan",  role: "Commissioner, District 2",               email: "grayson.walsh@la.gov" },
+    { name: "Davante Lewis",      role: "Commissioner, District 3",               email: "Davante.Lewis@la.gov" },
+    { name: "Mike Francis",       role: "Commissioner, District 4",               email: "amy.abraham@la.gov" },
+    { name: "Foster Campbell",    role: "Commissioner, District 5 (term ending)", email: "foster.campbell@la.gov" },
     { name: "Hilferty",           role: "Commissioner-elect, District 1",         email: "" },
-    { name: "Atkins",             role: "Commissioner-elect, District 5",         email: "" },
+    { name: "Atkins",             role: "Commissioner-elect, District 5",         email: "john.atkins@la.gov" },
   ],
 
   // Optional link to a public discussion space (Discord, Facebook group, etc.).
@@ -58,7 +58,7 @@ window.POLL_CONFIG = {
         "Keeping bills affordable",
         "Reliable power / fewer outages",
         "Jobs and economic development",
-        "Air quality and public health",
+        "Air/water quality and public health",
         "Public access to project information",
         "Long-term energy mix and climate",
       ],
