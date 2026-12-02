@@ -4,8 +4,8 @@
 window.POLL_CONFIG = {
   // From Supabase: Project Settings → API. The anon key is safe to publish;
   // the database only lets it call the three public functions.
-  supabaseUrl: "https://YOUR-PROJECT.supabase.co",
-  supabaseAnonKey: "YOUR-ANON-KEY",
+  supabaseUrl: "https://uprpomhrudgkdxttyhbc.supabase.co",
+  supabaseAnonKey: "sb_publishable_Fx9qgiznuxXKC2vTvalfzw_rSWrouCi",
 
   pollId: "la-psc-data-centers",            // must match polls.id in schema.sql
   title: "Louisiana data center power decisions: your view",

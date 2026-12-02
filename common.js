@@ -7,7 +7,7 @@ async function rpc(fn, args, accessToken) {
     headers: {
       "Content-Type": "application/json",
       apikey: CFG.supabaseAnonKey,
-      Authorization: `Bearer ${accessToken || CFG.supabaseAnonKey}`,
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
     },
     body: JSON.stringify(args),
   });
